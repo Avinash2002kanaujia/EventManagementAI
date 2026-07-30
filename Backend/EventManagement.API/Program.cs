@@ -1,37 +1,51 @@
-using EventManagement.Persistence.Context;
+using System.Text;
 using EventManagement.Application.Interfaces;
 using EventManagement.Infrastructure.Authentication;
 using EventManagement.Infrastructure.Services;
-using Microsoft.EntityFrameworkCore;
+using EventManagement.Persistence.Context;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// =========================================
+// Controllers
+// =========================================
 builder.Services.AddControllers();
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
+// =========================================
+// Database
+// =========================================
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// =========================================
+// Dependency Injection
+// =========================================
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<IVenueService, VenueService>();
+builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
 
+// =========================================
+// JWT Authentication
+// =========================================
 var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!);
 
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
             ValidateAudience = true,
-            ValidateIssuerSigningKey = true,
             ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
 
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
@@ -42,23 +56,39 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+// =========================================
+// Swagger
+// =========================================
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// =========================================
+// Build App
+// =========================================
 var app = builder.Build();
+
+// =========================================
+// Database Initialization
+// =========================================
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider
-        .GetRequiredService<ApplicationDbContext>();
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
     db.Database.EnsureCreated();
 
-    await EventManagement.Persistence.Seed.DbSeeder
-        .SeedRolesAsync(db);
+    await EventManagement.Persistence.Seed.DbSeeder.SeedRolesAsync(db);
 }
 
+// =========================================
+// Middleware
+// =========================================
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
