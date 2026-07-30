@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Backend/">
+    <Project Path="Backend/EventManagement.API/EventManagement.API.csproj" />
+    <Project Path="Backend/EventManagement.Application/EventManagement.Application.csproj" />
+    <Project Path="Backend/EventManagement.Domain/EventManagement.Domain.csproj" />
+    <Project Path="Backend/EventManagement.Infrastructure/EventManagement.Infrastructure.csproj" />
+    <Project Path="Backend/EventManagement.Persistence/EventManagement.Persistence.csproj" />
+  </Folder>
+</Solution>
