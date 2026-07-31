@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { createBooking } from "../api/bookingApi";
 import { getAllTickets } from "../api/ticketApi";
 
 function Booking() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [quantity, setQuantity] = useState(1);
   const [tickets, setTickets] = useState([]);
@@ -20,14 +21,15 @@ function Booking() {
           (ticket) => ticket.eventId === id && ticket.availableQuantity > 0
         );
         setTickets(eventTickets);
-        setTicketId(eventTickets[0]?.id ?? "");
+        const requestedTicketId = searchParams.get("ticketId");
+        setTicketId(eventTickets.some((ticket) => ticket.id === requestedTicketId) ? requestedTicketId : (eventTickets[0]?.id ?? ""));
       } catch (error) {
         console.error("Unable to load tickets:", error);
       }
     };
 
     loadTickets();
-  }, [id]);
+  }, [id, searchParams]);
 
   const bookNow = async () => {
     try {
@@ -85,7 +87,7 @@ function Booking() {
 
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-      <div className="bg-slate-900 p-8 rounded-xl w-[420px] shadow-lg">
+      <div className="bg-slate-900 p-8 rounded-2xl w-[420px] shadow-2xl border border-slate-700">
 
         <h1 className="text-3xl font-bold text-white mb-6">
           Book Event
@@ -120,6 +122,8 @@ function Booking() {
             ))
           )}
         </select>
+
+        {ticketId && <p className="text-cyan-300 text-sm mb-5">Total: ₹{(tickets.find((ticket) => ticket.id === ticketId)?.price || 0) * Number(quantity || 0)}</p>}
 
         <button
           onClick={bookNow}

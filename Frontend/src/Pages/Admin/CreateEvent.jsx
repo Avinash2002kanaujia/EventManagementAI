@@ -1,12 +1,13 @@
 
-import { useState } from "react";
-import { createEvent } from "../../api/adminApi";
+import { useEffect, useState } from "react";
+import { createEvent, getVenues } from "../../api/adminApi";
 import { useNavigate } from "react-router-dom";
 
 
 function CreateEvent(){
 
     const navigate = useNavigate();
+    const [venues, setVenues] = useState([]);
 
 
     const [event,setEvent] = useState({
@@ -19,6 +20,15 @@ function CreateEvent(){
         venueId:""
 
     });
+
+    useEffect(() => {
+        getVenues()
+            .then((data) => {
+                setVenues(data);
+                setEvent((current) => ({ ...current, venueId: data[0]?.id ?? "" }));
+            })
+            .catch((error) => console.error("Unable to load venues:", error));
+    }, []);
 
 
 
@@ -138,13 +148,16 @@ function CreateEvent(){
 
 
 
-                <input
+                <select
                 name="venueId"
-                placeholder="Venue ID"
                 value={event.venueId}
                 onChange={handleChange}
                 className="w-full p-3 rounded text-black"
-                />
+                required
+                >
+                    <option value="">Select a venue</option>
+                    {venues.map((venue) => <option key={venue.id} value={venue.id}>{venue.name} — {venue.city}</option>)}
+                </select>
 
 
 

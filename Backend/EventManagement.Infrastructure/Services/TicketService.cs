@@ -105,6 +105,16 @@ public class TicketService : ITicketService
 
         EventId = ticket.EventId,
 
+        Category = ticket.Category,
+
+        Price = ticket.Price,
+
+        Quantity = ticket.Quantity,
+
+        AvailableQuantity = ticket.AvailableQuantity,
+
+        TicketCode = ticket.TicketCode,
+
         EventName = ticket.Event?.Title,
 
         VenueName = ticket.Event?

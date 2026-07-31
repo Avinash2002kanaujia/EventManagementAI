@@ -32,4 +32,10 @@ public class AdminController : ControllerBase
 
     }
 
+    [HttpGet("bookings")]
+    public async Task<IActionResult> Bookings()
+    {
+        return Ok(await _adminService.GetBookingsAsync());
+    }
+
 }

@@ -19,6 +19,7 @@ import AdminDashboard from "./Pages/AdminDashboard";
 import AdminEvents from "./Pages/Admin/AdminEvents";
 import CreateEvent from "./Pages/Admin/CreateEvent";
 import EditEvent from "./Pages/Admin/EditEvent";
+import SupportChatbot from "./components/SupportChatbot";
 
 
 function App() {
@@ -110,6 +111,7 @@ function App() {
   }
 />
       </Routes>
+      <SupportChatbot />
     </BrowserRouter>
   );
 }

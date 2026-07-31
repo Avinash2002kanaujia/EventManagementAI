@@ -36,7 +36,18 @@ public class PaymentService : IPaymentService
             throw new Exception("Booking not found.");
 
         if (booking.Ticket == null)
-            throw new Exception("Booking does not have a valid ticket.");
+        {
+            // Older bookings created before ticket selection was introduced can
+            // still be paid using the first available ticket for their event.
+            booking.Ticket = await _context.Tickets
+                .FirstOrDefaultAsync(ticket =>
+                    ticket.EventId == booking.EventId && ticket.AvailableQuantity > 0);
+
+            if (booking.Ticket == null)
+                throw new Exception("No ticket is available for this booking.");
+
+            booking.TicketId = booking.Ticket.Id;
+        }
 
         var amount = booking.Ticket.Price * booking.Quantity;
 

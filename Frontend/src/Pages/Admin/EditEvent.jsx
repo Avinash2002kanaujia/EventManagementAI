@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getEventById, updateEvent } from "../../api/adminApi";
+import { getEventById, getVenues, updateEvent } from "../../api/adminApi";
 
 
 function EditEvent(){
 
     const { id } = useParams();
     const navigate = useNavigate();
+    const [venues, setVenues] = useState([]);
 
 
     const [event,setEvent] = useState({
@@ -32,7 +33,8 @@ function EditEvent(){
 
         try{
 
-            const data = await getEventById(id);
+            const [data, venueData] = await Promise.all([getEventById(id), getVenues()]);
+            setVenues(venueData);
 
             setEvent({
 
@@ -159,12 +161,16 @@ function EditEvent(){
             />
 
 
-            <input
+            <select
             name="venueId"
             value={event.venueId}
             onChange={handleChange}
             className="w-full p-3 rounded text-black"
-            />
+            required
+            >
+              <option value="">Select a venue</option>
+              {venues.map((venue) => <option key={venue.id} value={venue.id}>{venue.name} — {venue.city}</option>)}
+            </select>
 
 
             <button

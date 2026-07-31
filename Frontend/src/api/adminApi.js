@@ -10,6 +10,11 @@ export const getAdminDashboard = async () => {
 
 };
 
+export const getAdminBookings = async () => {
+    const response = await api.get("/Admin/bookings");
+    return response.data;
+};
+
 
 
 // GET ALL EVENTS
@@ -19,6 +24,11 @@ export const getAllEvents = async () => {
 
     return response.data;
 
+};
+
+export const getVenues = async () => {
+    const response = await api.get("/Venue");
+    return response.data;
 };
 
 
