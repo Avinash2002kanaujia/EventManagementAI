@@ -1,0 +1,49 @@
+# Backend
+.NET 10 SDK
+
+# Database
+PostgreSQL 17
+Npgsql.EntityFrameworkCore.PostgreSQL
+
+# Entity Framework Core
+Microsoft.EntityFrameworkCore
+Microsoft.EntityFrameworkCore.Design
+Microsoft.EntityFrameworkCore.Tools
+
+# Authentication
+Microsoft.AspNetCore.Authentication.JwtBearer
+System.IdentityModel.Tokens.Jwt
+
+# API Documentation
+Swashbuckle.AspNetCore
+
+# Validation
+FluentValidation.AspNetCore
+
+# Payment Gateway
+Stripe.net
+
+# QR Code Generation
+QRCoder
+
+# PDF Generation
+QuestPDF
+
+# Frontend
+Node.js 22+
+npm 10+
+
+# React
+React
+React DOM
+Vite
+Axios
+React Router DOM
+Tailwind CSS
+
+# Development Tools
+Git
+Docker
+Docker Compose
+Visual Studio Code
+Postman
