@@ -1,5 +1,6 @@
 using EventManagement.Application.DTOs;
 using EventManagement.Application.Interfaces;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +17,7 @@ public class VenueController : ControllerBase
         _venueService = venueService;
     }
 
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Create(CreateVenueRequest request)
     {
@@ -44,7 +45,7 @@ public class VenueController : ControllerBase
         return Ok(venue);
     }
 
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(Guid id, UpdateVenueRequest request)
     {
@@ -56,7 +57,7 @@ public class VenueController : ControllerBase
         return Ok(venue);
     }
 
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(Guid id)
     {

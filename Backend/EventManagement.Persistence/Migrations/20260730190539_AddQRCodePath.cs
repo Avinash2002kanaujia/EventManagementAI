@@ -5,25 +5,24 @@
 namespace EventManagement.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class AddUserIsActive : Migration
+    public partial class AddQRCodePath : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<bool>(
-                name: "IsActive",
-                table: "Users",
-                type: "boolean",
-                nullable: false,
-                defaultValue: false);
+            migrationBuilder.AddColumn<string>(
+                name: "QRCodePath",
+                table: "Payments",
+                type: "text",
+                nullable: true);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "IsActive",
-                table: "Users");
+                name: "QRCodePath",
+                table: "Payments");
         }
     }
 }

@@ -22,5 +22,9 @@ public class Event : BaseEntity
 
     public User? Organizer { get; set; }
 
+    // Users who booked this event
+   public ICollection<Booking> Bookings { get; set; } = new List<Booking>();
+
+    // Tickets generated for this event
     public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
 }

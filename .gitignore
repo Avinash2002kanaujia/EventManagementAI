@@ -49,3 +49,6 @@ coverage/
 # Rider / JetBrains
 # =========================
 .idea/
+
+Backend/EventManagement.API/appsettings.json
+Backend/EventManagement.API/appsettings.Development.json

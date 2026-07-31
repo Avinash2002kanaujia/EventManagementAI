@@ -20,7 +20,9 @@ public class User : BaseEntity
 
     public Role? Role { get; set; }
 
+    // Events created by this user
     public ICollection<Event> OrganizedEvents { get; set; } = new List<Event>();
 
-    public ICollection<Booking> Bookings { get; set; } = new List<Booking>();
+    // Event bookings made by this user
+   public ICollection<Booking> Bookings { get; set; } = new List<Booking>();
 }

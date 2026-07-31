@@ -16,7 +16,9 @@ public class BookingController : ControllerBase
         _bookingService = bookingService;
     }
 
+    // ==========================
     // CREATE BOOKING
+    // ==========================
     [Authorize]
     [HttpPost]
     public async Task<IActionResult> Create(CreateBookingRequest request)
@@ -33,7 +35,9 @@ public class BookingController : ControllerBase
         return Ok(booking);
     }
 
-    // GET ALL BOOKINGS
+    // ==========================
+    // GET ALL BOOKINGS (Admin)
+    // ==========================
     [Authorize]
     [HttpGet]
     public async Task<IActionResult> GetAll()
@@ -43,7 +47,27 @@ public class BookingController : ControllerBase
         return Ok(bookings);
     }
 
+    // ==========================
+    // GET MY BOOKINGS
+    // ==========================
+    [Authorize]
+    [HttpGet("my-bookings")]
+    public async Task<IActionResult> GetMyBookings()
+    {
+        var userId = User.FindFirst("UserId")?.Value;
+
+        if (string.IsNullOrEmpty(userId))
+            return Unauthorized();
+
+        var bookings = await _bookingService.GetByUserIdAsync(
+            Guid.Parse(userId));
+
+        return Ok(bookings);
+    }
+
+    // ==========================
     // GET BOOKING BY ID
+    // ==========================
     [Authorize]
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(Guid id)
@@ -56,7 +80,9 @@ public class BookingController : ControllerBase
         return Ok(booking);
     }
 
+    // ==========================
     // DELETE BOOKING
+    // ==========================
     [Authorize]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(Guid id)

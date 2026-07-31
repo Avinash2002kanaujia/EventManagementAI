@@ -23,13 +23,17 @@ public class AuthService : IAuthService
     public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
     {
         var existingUser = await _context.Users
-            .FirstOrDefaultAsync(x => x.Email == request.Email);
+            .FirstOrDefaultAsync(u => u.Email == request.Email);
 
         if (existingUser != null)
             throw new Exception("Email already exists.");
 
+        // Default role = Attendee
         var role = await _context.Roles
-            .FirstAsync(r => r.Name == "Attendee");
+            .FirstOrDefaultAsync(r => r.Name == "Attendee");
+
+        if (role == null)
+            throw new Exception("Attendee role not found.");
 
         var user = new User
         {
@@ -42,7 +46,6 @@ public class AuthService : IAuthService
         };
 
         _context.Users.Add(user);
-
         await _context.SaveChangesAsync();
 
         var token = _jwtService.GenerateToken(user, role.Name);
@@ -58,17 +61,19 @@ public class AuthService : IAuthService
     public async Task<AuthResponse> LoginAsync(LoginRequest request)
     {
         var user = await _context.Users
-            .Include(x => x.Role)
-            .FirstOrDefaultAsync(x => x.Email == request.Email);
+            .Include(u => u.Role)
+            .FirstOrDefaultAsync(u => u.Email == request.Email);
 
         if (user == null)
+        {
             throw new Exception("Invalid email or password.");
+        }
 
-        bool isValid = BCrypt.Net.BCrypt.Verify(
+        bool passwordValid = BCrypt.Net.BCrypt.Verify(
             request.Password,
             user.PasswordHash);
 
-        if (!isValid)
+        if (!passwordValid)
             throw new Exception("Invalid email or password.");
 
         var token = _jwtService.GenerateToken(user, user.Role!.Name);
